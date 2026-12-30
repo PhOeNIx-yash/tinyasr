@@ -1,0 +1,18 @@
+name: Build tinyasr.dll (Windows)
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build tinyasr.dll
+        run: cargo rustc --release --features c-api --crate-type cdylib
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tinyasr-windows-x64
+          path: |
+            target/release/tinyasr.dll
+            include/tinyasr.h
